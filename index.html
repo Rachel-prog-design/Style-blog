@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>StyleBlog — Fashion Forward</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0e0e0e;
+      --cream: #f5f0e8;
+      --warm-white: #faf8f4;
+      --accent: #c8a96e;
+      --accent-dark: #a8893e;
+      --muted: #888;
+      --border: #e0d8cc;
+      --score-color: #0e0e0e;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--warm-white);
+      color: var(--black);
+      min-height: 100vh;
+    }
+
+    /* ── SCORE BANNER ── */
+    #score-banner {
+      background: var(--black);
+      color: var(--cream);
+      text-align: center;
+      padding: 10px 20px;
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    #score-banner span#score-label { opacity: 0.6; }
+    #score-value {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #fff;
+      transition: color 0.4s, transform 0.2s;
+    }
+    #score-value.gold { color: #f5c842 !important; }
+    #score-value.bump { transform: scale(1.4); }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--cream);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      height: 64px;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-style: italic;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      text-decoration: none;
+      color: var(--black);
+    }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--black);
+      font-size: 0.82rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 500;
+      opacity: 0.7;
+      transition: opacity 0.2s;
+      cursor: pointer;
+    }
+    .nav-links a:hover, .nav-links a.active { opacity: 1; }
+
+    /* ── SEARCH BAR ── */
+    .search-wrap { position: relative; }
+    #search-input {
+      border: 1px solid var(--border);
+      background: var(--warm-white);
+      padding: 8px 16px 8px 36px;
+      border-radius: 24px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.82rem;
+      width: 200px;
+      outline: none;
+      transition: border-color 0.2s, width 0.3s;
+    }
+    #search-input:focus { border-color: var(--accent); width: 260px; }
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.75rem;
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    /* ── HERO ── */
+    #home {
+      background: var(--black);
+      color: var(--cream);
+      padding: 80px 40px 64px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    #home::before {
+      content: 'STYLE';
+      position: absolute;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(80px, 18vw, 220px);
+      color: rgba(255,255,255,0.04);
+      letter-spacing: 0.2em;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    #home h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 400;
+      line-height: 1.15;
+      margin-bottom: 18px;
+      position: relative;
+    }
+    #home h1 em { color: var(--accent); font-style: italic; }
+    #home p {
+      font-size: 0.95rem;
+      opacity: 0.6;
+      max-width: 480px;
+      line-height: 1.7;
+      position: relative;
+    }
+
+    /* ── TAG CLOUD ── */
+    #tags {
+      padding: 28px 40px;
+      background: var(--cream);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .tags-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.45;
+      margin-right: 4px;
+    }
+    .tag {
+      display: inline-block;
+      padding: 6px 16px;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: all 0.2s;
+      background: transparent;
+      font-family: 'DM Sans', sans-serif;
+      color: var(--black);
+      text-transform: capitalize;
+    }
+    .tag:hover { border-color: var(--accent); color: var(--accent); }
+    .tag.active { background: var(--black); color: var(--cream); border-color: var(--black); }
+
+    /* ── BLOG GRID ── */
+    #blog {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 60px 40px;
+    }
+    .section-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 400;
+      margin-bottom: 40px;
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+    }
+    .section-heading::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+      display: block;
+    }
+    #page-title { transition: all 0.3s; }
+
+    .posts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 32px;
+    }
+
+    article {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      transition: transform 0.25s, box-shadow 0.25s, opacity 0.3s;
+      position: relative;
+    }
+    article:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.08); }
+    article.hidden { display: none; }
+
+    .post-img-placeholder {
+      width: 100%;
+      aspect-ratio: 4/3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      background: linear-gradient(135deg, #e8e0d4 0%, #d4c9b8 100%);
+    }
+
+    .post-body { padding: 24px; }
+    .post-tag-badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+    .post-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 400;
+      line-height: 1.35;
+      margin-bottom: 10px;
+    }
+    .post-excerpt {
+      font-size: 0.84rem;
+      line-height: 1.65;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .post-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .post-date { font-size: 0.75rem; opacity: 0.45; }
+    .like-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 6px 14px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      transition: all 0.2s;
+      color: var(--black);
+    }
+    .like-btn:hover { border-color: #e25c6a; color: #e25c6a; }
+    .like-btn.liked { background: #fdf0f1; border-color: #e25c6a; color: #e25c6a; }
+    .like-btn .heart { font-size: 0.9rem; transition: transform 0.15s; }
+    .like-btn:hover .heart, .like-btn.liked .heart { transform: scale(1.3); }
+
+    /* ── NO RESULTS ── */
+    #no-results { display: none; text-align: center; padding: 60px 20px; grid-column: 1/-1; }
+    #no-results.show { display: block; }
+    #no-results p { font-size: 0.9rem; opacity: 0.5; margin-top: 8px; }
+
+    /* ── ABOUT ── */
+    #about {
+      background: var(--black);
+      color: var(--cream);
+      padding: 80px 40px;
+      text-align: center;
+    }
+    #about h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 400;
+      margin-bottom: 20px;
+    }
+    #about p {
+      max-width: 560px;
+      margin: 0 auto;
+      line-height: 1.75;
+      opacity: 0.65;
+      font-size: 0.9rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--cream);
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 24px;
+      font-size: 0.78rem;
+      opacity: 0.5;
+    }
+
+    /* ── BACK TO TOP ── */
+    #back-to-top {
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      width: 44px;
+      height: 44px;
+      background: var(--black);
+      color: var(--cream);
+      border: none;
+      border-radius: 50%;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.3s, transform 0.3s;
+      z-index: 200;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+    #back-to-top.hidden { opacity: 0; pointer-events: none; transform: translateY(12px); }
+    #back-to-top:hover { background: var(--accent-dark); }
+  </style>
+</head>
+<body>
+
+  <!-- SCORE BANNER -->
+  <div id="score-banner">
+    <span id="score-label">Engagement Score</span>
+    <span id="score-value">0</span>
+    <span id="score-label">❤️ likes</span>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav>
+    <a class="nav-logo" href="#home">StyleBlog</a>
+    <ul class="nav-links">
+      <li><a data-section="home">Home</a></li>
+      <li><a data-section="blog">Articles</a></li>
+      <li><a data-section="about">About</a></li>
+    </ul>
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="search-input" placeholder="Search posts…" />
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="home">
+    <h1>Dress for the<br><em>Life You Want</em></h1>
+    <p>Curated fashion inspiration, style guides, and trend reports — all in one place.</p>
+  </section>
+
+  <!-- TAG CLOUD -->
+  <section id="tags">
+    <span class="tags-label">Browse by</span>
+    <button class="tag active" data-tag="all">All</button>
+    <button class="tag" data-tag="hats">Hats</button>
+    <button class="tag" data-tag="jeans">Jeans</button>
+    <button class="tag" data-tag="sneakers">Sneakers</button>
+    <button class="tag" data-tag="accessories">Accessories</button>
+    <button class="tag" data-tag="outerwear">Outerwear</button>
+  </section>
+
+  <!-- BLOG -->
+  <section id="blog">
+    <h2 class="section-heading"><span id="page-title">Latest Articles</span></h2>
+    <div class="posts-grid" id="posts-grid">
+
+      <article data-tag="hats">
+        <div class="post-img-placeholder">🎩</div>
+        <div class="post-body">
+          <span class="post-tag-badge">Hats</span>
+          <h3 class="post-title">The Comeback of the Wide-Brim Hat</h3>
+          <p class="post-excerpt">From sun protection to statement piece — wide-brim hats are dominating runways and street style alike this season.</p>
+          <div class="post-footer">
+            <span class="post-date">June 12, 2025</span>
+            <button class="like-btn"><span class="heart">♡</span> Like</button>
+          </div>
+        </div>
+      </article>
+
+      <article data-tag="jeans">
+        <div class="post-img-placeholder">👖</div>
+        <div class="post-body">
+          <span class="post-tag-badge">Jeans</span>
+          <h3 class="post-title">Baggy Jeans: The Silhouette of the Decade</h3>
+          <p class="post-excerpt">Slim is out. Roomy is in. We explore how baggy denim went from vintage bins to high fashion's most-coveted cut.</p>
+          <div class="post-footer">
+            <span class="post-date">June 8, 2025</span>
+            <button class="like-btn"><span class="heart">♡</span> Like</button>
+          </div>
+        </div>
+      </article>
+
+      <article data-tag="sneakers">
+        <div class="post-img-placeholder">👟</div>
+        <div class="post-body">
+          <span class="post-tag-badge">Sneakers</span>
+          <h3 class="post-title">5 Sneakers Worth Every Penny in 2025</h3>
+          <p class="post-excerpt">Investment sneakers are real. These five pairs will outlast trends, survive hard wear, and still turn heads years from now.</p>
+          <div class="post-footer">
+            <span class="post-date">May 30, 2025</span>
+            <button class="like-btn"><span class="heart">♡</span> Like</button>
+          </div>
+        </div>
+      </article>
+
+      <article data-tag="accessories">
+        <div class="post-img-placeholder">👜</div>
+        <div class="post-body">
+          <span class="post-tag-badge">Accessories</span>
+          <h3 class="post-title">Layering Chains: The Art of the Stack</h3>
+          <p class="post-excerpt">One necklace is fine. Four? That's a vibe. Learn the rules of layering gold chains for maximum impact with minimal effort.</p>
+          <div class="post-footer">
+            <span class="post-date">May 22, 2025</span>
+            <button class="like-btn"><span class="heart">♡</span> Like</button>
+          </div>
+        </div>
+      </article>
+
+      <article data-tag="outerwear">
+        <div class="post-img-placeholder">🧥</div>
+        <div class="post-body">
+          <span class="post-tag-badge">Outerwear</span>
+          <h3 class="post-title">The Trench Coat Reinvented for Modern Dressing</h3>
+          <p class="post-excerpt">Classic yet fresh — discover how designers are updating the trench for today's eclectic, mix-and-match wardrobe culture.</p>
+          <div class="post-footer">
+            <span class="post-date">May 17, 2025</span>
+            <button class="like-btn"><span class="heart">♡</span> Like</button>
+          </div>
+        </div>
+      </article>
+
+      <article data-tag="hats">
+        <div class="post-img-placeholder">🧢</div>
+        <div class="post-body">
+          <span class="post-tag-badge">Hats</span>
+          <h3 class="post-title">Baseball Caps: From Stadium to Studio</h3>
+          <p class="post-excerpt">The humble baseball cap has been elevated by luxury houses and indie designers alike. Here's how to wear it with intention.</p>
+          <div class="post-footer">
+            <span class="post-date">May 10, 2025</span>
+            <button class="like-btn"><span class="heart">♡</span> Like</button>
+          </div>
+        </div>
+      </article>
+
+      <article data-tag="jeans">
+        <div class="post-img-placeholder">✂️</div>
+        <div class="post-body">
+          <span class="post-tag-badge">Jeans</span>
+          <h3 class="post-title">DIY Distressing: Give Your Denim New Life</h3>
+          <p class="post-excerpt">Stop buying pre-distressed. Learn how to sand, bleach, and cut your own jeans for a look that's truly one of a kind.</p>
+          <div class="post-footer">
+            <span class="post-date">April 28, 2025</span>
+            <button class="like-btn"><span class="heart">♡</span> Like</button>
+          </div>
+        </div>
+      </article>
+
+      <article data-tag="sneakers">
+        <div class="post-img-placeholder">🏀</div>
+        <div class="post-body">
+          <span class="post-tag-badge">Sneakers</span>
+          <h3 class="post-title">Retro Basketball Shoes Are Having a Moment</h3>
+          <p class="post-excerpt">Chunky, colorful, and unmistakably 90s — retro basketball silhouettes are the footwear story of this fashion cycle.</p>
+          <div class="post-footer">
+            <span class="post-date">April 20, 2025</span>
+            <button class="like-btn"><span class="heart">♡</span> Like</button>
+          </div>
+        </div>
+      </article>
+
+      <article data-tag="accessories">
+        <div class="post-img-placeholder">🕶️</div>
+        <div class="post-body">
+          <span class="post-tag-badge">Accessories</span>
+          <h3 class="post-title">Sunglasses That Define Your Aesthetic</h3>
+          <p class="post-excerpt">Shield, wrap, cat-eye, or oval — find out which frame shape sends exactly the message you want to send this summer.</p>
+          <div class="post-footer">
+            <span class="post-date">April 12, 2025</span>
+            <button class="like-btn"><span class="heart">♡</span> Like</button>
+          </div>
+        </div>
+      </article>
+
+      <div id="no-results">
+        <div style="font-size:2.5rem">🔍</div>
+        <p>No posts found. Try a different search term.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <h2>About StyleBlog</h2>
+    <p>We're a team of fashion-obsessed writers and editors dedicated to making great style accessible. From trend breakdowns to timeless wardrobe advice — StyleBlog is your guide to dressing with intention.</p>
+  </section>
+
+  <footer>© 2025 StyleBlog. All rights reserved.</footer>
+
+  <!-- BACK TO TOP -->
+  <button id="back-to-top" class="hidden" title="Back to top">↑</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
